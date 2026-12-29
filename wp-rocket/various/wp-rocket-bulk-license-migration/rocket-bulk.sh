@@ -36,12 +36,10 @@ fi
 migration_script="$base_dir/rocket-license-migrate.php"
 inventory="$base_dir/wp-rocket-installed.txt"
 sites_root=${ROCKET_SITE_ROOT:-/home}
-ftp_user=wphan3418
 
 command -v wp >/dev/null || fail "WP-CLI is required."
 command -v php >/dev/null || fail "PHP CLI is required."
 [[ -r $migration_script ]] || fail "Cannot read $migration_script"
-ftp_group=$(id -gn "$ftp_user") || fail "Cannot find the primary group for $ftp_user."
 
 # WordPress is launched only for an installation path with a core loader.
 # Record the installation path alongside the site's URL so apply can identify it.
@@ -76,13 +74,7 @@ run_site() {
 }
 
 publish_report() {
-    # Share result files with the FTP group while keeping settings backups private.
-    chgrp -- "$ftp_group" "$report_dir"
-    find "$report_dir" -type f ! -name 'wp-rocket-settings-*' \
-        -exec chgrp -- "$ftp_group" {} + -exec chmod 0640 {} +
-    chmod 0750 "$report_dir"
-
-    # A relative link stays inside the FTP directory tree. Rename it atomically.
+    # Publish the latest report with an atomic relative symlink update.
     ln -s -- "${report_dir##*/}" "$report_dir/.latest"
     php -r 'exit(rename($argv[1], $argv[2]) ? 0 : 1);' \
         "$report_dir/.latest" "$base_dir/latest-$mode"

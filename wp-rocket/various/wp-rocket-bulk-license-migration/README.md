@@ -3,13 +3,8 @@
 ## Setup
 
 - Copy `rocket-bulk.sh` and `rocket-license-migrate.php` to the same private directory outside the web root. The server needs Bash, PHP CLI, WP-CLI, and `flock` for `apply`.
-- In the PHP file, set `old_key` and `new_key`. Set `new_email` if the account email is changing. Leave it blank to use each site's saved email.
-- The wrapper scans `/home/*/public_html`. Set `ROCKET_SITE_ROOT` to change `/home` if your sites use the same layout under a different directory. Report access uses the primary group of `ftp_user` in the shell script (`wphan3418` by default).
-
-```bash
-chmod u+x rocket-bulk.sh
-chmod 600 rocket-license-migrate.php
-```
+- In your private copy of the PHP file, set `old_key` and `new_key`. Set `new_email` if the account email is changing. Leave it blank to use each site's saved email.
+- The wrapper scans `/home/*/public_html`. Set `ROCKET_SITE_ROOT` to change `/home` if your sites use the same layout under a different directory.
 
 ## Check
 
