@@ -1,5 +1,7 @@
 # WP Rocket bulk license migration
 
+Use these standalone scripts to rotate a WP Rocket license key and optionally change the account email across multiple WordPress sites on one server. The scripts use WP-CLI to identify sites using the old key, preview the migration, and save the validated credentials while preserving each site's WP Rocket settings.
+
 ## Setup
 
 - Copy `rocket-bulk.sh` and `rocket-license-migrate.php` to the same private directory outside the web root. The server needs Bash, PHP CLI, WP-CLI, and `flock` for `apply`.
